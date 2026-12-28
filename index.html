@@ -76,6 +76,7 @@ const yesButton=document.getElementById('yes');
 const noButton=document.getElementById('no');
 const result=document.getElementById('result');
 const closeButton=document.getElementById('close');
+
 let noAttempts=0;
 let firstNoAttemptAt=null;
 let sentYes=false;
@@ -85,6 +86,7 @@ function notifyOwner(eventName, extra={}) {
     console.warn('Configure TELEGRAM_WEB_APP_URL no arquivo index.html para ativar as notificações.');
     return;
   }
+
   const payload={
     event:eventName,
     name:'Grazy',
@@ -93,6 +95,7 @@ function notifyOwner(eventName, extra={}) {
     timestamp:new Date().toISOString(),
     ...extra
   };
+
   fetch(TELEGRAM_WEB_APP_URL,{
     method:'POST',
     mode:'no-cors',
@@ -104,10 +107,13 @@ function notifyOwner(eventName, extra={}) {
 
 function moveNoButton() {
   const margin=12;
+
   const maxX=Math.max(margin,window.innerWidth-noButton.offsetWidth-margin);
   const maxY=Math.max(margin,window.innerHeight-noButton.offsetHeight-margin);
+
   const x=margin+Math.random()*(maxX-margin);
   const y=margin+Math.random()*(maxY-margin);
+
   noButton.style.position='fixed';
   noButton.style.left=`${x}px`;
   noButton.style.top=`${y}px`;
@@ -116,47 +122,68 @@ function moveNoButton() {
 
 function registerNoAttempt(source) {
   noAttempts++;
-  if(!firstNoAttemptAt) firstNoAttemptAt=new Date().toISOString();
+
+  if(!firstNoAttemptAt) {
+    firstNoAttemptAt=new Date().toISOString();
+  }
+
   notifyOwner('no_attempt',{source});
-  moveNoButton();
+
+  // O botão só começa a fugir a partir da segunda tentativa.
+  if(noAttempts >= 2) {
+    moveNoButton();
+  }
 }
 
-noButton.addEventListener('pointerenter',e=>{
-  if(e.pointerType==='mouse') registerNoAttempt('mouse_hover');
-});
-
+// Cada toque ou clique físico conta como uma tentativa.
 noButton.addEventListener('pointerdown',e=>{
   e.preventDefault();
   registerNoAttempt('touch_or_pointer');
 });
 
+// Permite registrar também a ativação pelo teclado,
+// sem duplicar os cliques e toques já registrados.
 noButton.addEventListener('click',e=>{
   e.preventDefault();
-  if(noAttempts===0) registerNoAttempt('click_fallback');
+
+  if(e.detail===0) {
+    registerNoAttempt('keyboard');
+  }
 });
 
 function celebrate(){
   result.classList.add('show');
+
   if(!sentYes){
     sentYes=true;
     notifyOwner('yes',{finalAnswer:'SIM'});
   }
+
   for(let i=0;i<24;i++){
     const heart=document.createElement('span');
+
     heart.className='float-heart';
     heart.textContent=['💗','💕','💖','✨','🌸'][Math.floor(Math.random()*5)];
     heart.style.left=`${Math.random()*100}vw`;
     heart.style.top=`${55+Math.random()*40}vh`;
     heart.style.animationDelay=`${Math.random()*.7}s`;
+
     document.body.appendChild(heart);
+
     setTimeout(()=>heart.remove(),3300);
   }
 }
 
 yesButton.addEventListener('click',celebrate);
-closeButton.addEventListener('click',()=>result.classList.remove('show'));
+
+closeButton.addEventListener('click',()=>{
+  result.classList.remove('show');
+});
+
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape')result.classList.remove('show');
+  if(e.key==='Escape') {
+    result.classList.remove('show');
+  }
 });
 </script>
 </body>
