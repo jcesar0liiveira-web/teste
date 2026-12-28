@@ -313,7 +313,7 @@ body{
 .particle:nth-child(8){left:60%;bottom:14%;animation-delay:2.5s}
 
 /* =================================
-   CARTÃO PRINCIPAL
+   CARTÃO PRINCIPAL - CORRIGIDO
 ================================= */
 
 .card{
@@ -324,42 +324,36 @@ body{
   text-align:center;
   border:1px solid transparent;
   border-radius:34px;
+
   background:
-    linear-gradient(135deg,rgba(255,255,255,.86),rgba(239,224,247,.77)) padding-box,
+    linear-gradient(135deg,rgba(255,255,255,.94),rgba(239,224,247,.91)) padding-box,
     linear-gradient(135deg,#ffffff,#ff9fc9,#b99cff,#ffffff) border-box;
+
   box-shadow:
     0 25px 80px #00000065,
     0 0 35px #ff9acb35,
     0 0 90px #a17bff20,
     inset 0 1px 2px #ffffff;
-  backdrop-filter:blur(22px);
-  -webkit-backdrop-filter:blur(22px);
-  animation:cardEnter .9s cubic-bezier(.2,.8,.2,1) both;
-  transform-style:preserve-3d;
+
+  /* Sem backdrop-filter para evitar piscadas */
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+
+  /* Cartão estático: sem animação de entrada */
+  animation:none;
+  transform:none;
+  transform-style:flat;
+  filter:none;
+
+  /* Isola a composição do cartão */
+  isolation:isolate;
 }
 
-/* Luz animada nas bordas */
+/* Borda estática: sem máscaras animadas */
 
 .card::before{
-  content:"";
-  position:absolute;
-  inset:-2px;
-  border-radius:inherit;
-  padding:2px;
-  background:linear-gradient(
-    120deg,
-    transparent 10%,
-    #ff8bb9 30%,
-    #ffffff 45%,
-    #a78bff 60%,
-    transparent 80%
-  );
-  background-size:250% 250%;
-  animation:borderGlow 6s linear infinite;
-  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
-  -webkit-mask-composite:xor;
-  mask-composite:exclude;
-  pointer-events:none;
+  content:none;
+  display:none;
 }
 
 .card::after{
@@ -371,6 +365,7 @@ body{
   height:1px;
   background:linear-gradient(90deg,transparent,#fff,transparent);
   opacity:.9;
+  pointer-events:none;
 }
 
 /* Coração */
@@ -687,16 +682,6 @@ button{
   100%{opacity:0;transform:translateY(-65vh) scale(1.2)}
 }
 
-@keyframes cardEnter{
-  from{opacity:0;transform:translateY(35px) scale(.94);filter:blur(8px)}
-  to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
-}
-
-@keyframes borderGlow{
-  0%{background-position:0% 50%}
-  100%{background-position:250% 50%}
-}
-
 @keyframes pulse{
   0%,100%{transform:scale(1)}
   50%{transform:scale(1.09)}
@@ -818,6 +803,7 @@ button{
 <body>
 
 <!-- CENÁRIO -->
+
 <div class="landscape" aria-hidden="true">
   <div class="aurora"></div>
   <div class="aurora two"></div>
@@ -843,6 +829,7 @@ button{
 </div>
 
 <!-- CONVITE -->
+
 <main class="card">
 
   <div class="heart" aria-hidden="true">❤️</div>
@@ -871,6 +858,7 @@ button{
 </main>
 
 <!-- RESULTADO -->
+
 <section class="result" id="result" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
 
   <div class="result-box">
@@ -933,6 +921,7 @@ function notifyOwner(eventName,extra={}){
 }
 
 // Limites de movimentação.
+
 function getLimits(){
 
   const margin=12;
@@ -946,6 +935,7 @@ function getLimits(){
 }
 
 // Inicia a animação contínua.
+
 function startNoAnimation(){
 
   if(animationRunning) return;
@@ -970,6 +960,7 @@ function startNoAnimation(){
 }
 
 // Movimento suave e contínuo.
+
 function animateNoButton(){
 
   if(!animationRunning) return;
@@ -1005,6 +996,7 @@ function animateNoButton(){
 }
 
 // Registra cada tentativa e inicia a animação no primeiro toque.
+
 function registerNoAttempt(source){
 
   noAttempts++;
@@ -1021,12 +1013,14 @@ function registerNoAttempt(source){
 }
 
 // Registro de toques e cliques.
+
 noButton.addEventListener('pointerdown',e=>{
   e.preventDefault();
   registerNoAttempt('touch_or_pointer');
 });
 
 // Ativação pelo teclado sem duplicar os cliques.
+
 noButton.addEventListener('click',e=>{
   e.preventDefault();
 
@@ -1036,6 +1030,7 @@ noButton.addEventListener('click',e=>{
 });
 
 // Resposta SIM.
+
 function celebrate(){
 
   result.classList.add('show');
@@ -1078,6 +1073,7 @@ document.addEventListener('keydown',e=>{
 });
 
 // Ajusta a posição ao redimensionar a tela.
+
 window.addEventListener('resize',()=>{
 
   if(!animationRunning) return;
