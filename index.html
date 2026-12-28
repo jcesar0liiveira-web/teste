@@ -45,9 +45,7 @@ body{
   isolation:isolate;
 }
 
-/* =================================
-   CENÁRIO COM PROFUNDIDADE
-================================= */
+/* CENÁRIO COM PROFUNDIDADE */
 
 .landscape{
   position:fixed;
@@ -312,9 +310,7 @@ body{
 .particle:nth-child(7){left:50%;bottom:2%;animation-delay:6s}
 .particle:nth-child(8){left:60%;bottom:14%;animation-delay:2.5s}
 
-/* =================================
-   CARTÃO PRINCIPAL - CORRIGIDO
-================================= */
+/* CARTÃO PRINCIPAL */
 
 .card{
   width:min(100%,470px);
@@ -324,32 +320,22 @@ body{
   text-align:center;
   border:1px solid transparent;
   border-radius:34px;
-
   background:
     linear-gradient(135deg,rgba(255,255,255,.94),rgba(239,224,247,.91)) padding-box,
     linear-gradient(135deg,#ffffff,#ff9fc9,#b99cff,#ffffff) border-box;
-
   box-shadow:
     0 25px 80px #00000065,
     0 0 35px #ff9acb35,
     0 0 90px #a17bff20,
     inset 0 1px 2px #ffffff;
-
-  /* Sem backdrop-filter para evitar piscadas */
   backdrop-filter:none;
   -webkit-backdrop-filter:none;
-
-  /* Cartão estático: sem animação de entrada */
   animation:none;
   transform:none;
   transform-style:flat;
   filter:none;
-
-  /* Isola a composição do cartão */
   isolation:isolate;
 }
-
-/* Borda estática: sem máscaras animadas */
 
 .card::before{
   content:none;
@@ -444,9 +430,7 @@ h1{
   text-shadow:0 1px 1px #ffffff80;
 }
 
-/* =================================
-   BOTÕES
-================================= */
+/* BOTÕES */
 
 .buttons{
   min-height:70px;
@@ -542,9 +526,41 @@ button{
   line-height:1.5;
 }
 
-/* =================================
-   RESULTADO
-================================= */
+/* MENSAGEM APÓS A SEXTA TENTATIVA */
+
+.no-message{
+  position:fixed;
+  z-index:10;
+  left:50%;
+  bottom:35px;
+  width:max-content;
+  max-width:calc(100% - 30px);
+  padding:13px 19px;
+  border:1px solid #ffb1cf;
+  border-radius:18px;
+  background:linear-gradient(135deg,#fff7fc,#ffe0ed);
+  color:#9b285b;
+  font-family:'Nunito',sans-serif;
+  font-size:14px;
+  font-weight:900;
+  text-align:center;
+  box-shadow:
+    0 8px 28px #00000055,
+    0 0 22px #ff78ad55;
+  opacity:0;
+  visibility:hidden;
+  transform:translate(-50%,15px);
+  transition:opacity .3s,transform .3s,visibility .3s;
+  pointer-events:none;
+}
+
+.no-message.show{
+  opacity:1;
+  visibility:visible;
+  transform:translate(-50%,0);
+}
+
+/* RESULTADO */
 
 .result{
   display:none;
@@ -635,9 +651,7 @@ button{
   font-size:24px;
 }
 
-/* =================================
-   ANIMAÇÕES
-================================= */
+/* ANIMAÇÕES */
 
 @keyframes ambient{
   from{transform:translate(-3%,-2%) scale(1)}
@@ -717,9 +731,7 @@ button{
   to{opacity:0;transform:translateY(-230px) rotate(35deg) scale(1.5)}
 }
 
-/* =================================
-   RESPONSIVIDADE
-================================= */
+/* RESPONSIVIDADE */
 
 @media(max-width:420px){
   body{padding:16px 13px}
@@ -857,6 +869,12 @@ button{
 
 </main>
 
+<!-- AVISO DO BOTÃO NÃO -->
+
+<div class="no-message" id="noMessage" role="status" aria-live="polite">
+  Essa opção não está disponível no momento kkkkk 🤣🤣
+</div>
+
 <!-- RESULTADO -->
 
 <section class="result" id="result" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
@@ -883,6 +901,7 @@ const yesButton=document.getElementById('yes');
 const noButton=document.getElementById('no');
 const result=document.getElementById('result');
 const closeButton=document.getElementById('close');
+const noMessage=document.getElementById('noMessage');
 
 let noAttempts=0;
 let firstNoAttemptAt=null;
@@ -896,6 +915,14 @@ let y=0;
 
 let directionX=1;
 let directionY=1;
+
+/* Guarda a posição original do botão. */
+let initialX=0;
+let initialY=0;
+let initialPositionSaved=false;
+
+/* Controle do aviso */
+let noMessageTimer=null;
 
 const speedX=1.5;
 const speedY=1.2;
@@ -934,27 +961,35 @@ function getLimits(){
   };
 }
 
-// Inicia a animação contínua.
+// Inicia ou reinicia a animação no ponto original.
 
 function startNoAnimation(){
 
-  if(animationRunning) return;
+  // Salva a posição original apenas na primeira ativação.
+  if(!initialPositionSaved){
 
-  animationRunning=true;
+    const rect=noButton.getBoundingClientRect();
 
-  const rect=noButton.getBoundingClientRect();
+    initialX=rect.left;
+    initialY=rect.top;
 
-  x=rect.left;
-  y=rect.top;
+    initialPositionSaved=true;
 
-  noButton.style.position='fixed';
-  noButton.style.left='0px';
-  noButton.style.top='0px';
+    noButton.style.position='fixed';
+    noButton.style.left='0px';
+    noButton.style.top='0px';
+  }
 
-  noButton.style.transform=`translate3d(${x}px,${y}px,0)`;
+  // Sempre começa novamente do ponto inicial.
+  x=initialX;
+  y=initialY;
 
   directionX=1;
   directionY=1;
+
+  noButton.style.transform=`translate3d(${x}px,${y}px,0)`;
+
+  animationRunning=true;
 
   animateNoButton();
 }
@@ -995,7 +1030,39 @@ function animateNoButton(){
   animationFrame=requestAnimationFrame(animateNoButton);
 }
 
-// Registra cada tentativa e inicia a animação no primeiro toque.
+// Para o botão e devolve à posição original.
+
+function stopNoAnimation(){
+
+  animationRunning=false;
+
+  if(animationFrame!==null){
+    cancelAnimationFrame(animationFrame);
+    animationFrame=null;
+  }
+
+  x=initialX;
+  y=initialY;
+
+  noButton.style.transform=`translate3d(${initialX}px,${initialY}px,0)`;
+}
+
+// Mostra a mensagem após a sexta tentativa.
+
+function showNoMessage(){
+
+  if(noAttempts<=5) return;
+
+  noMessage.classList.add('show');
+
+  clearTimeout(noMessageTimer);
+
+  noMessageTimer=setTimeout(()=>{
+    noMessage.classList.remove('show');
+  },3000);
+}
+
+// Registra cada tentativa e alterna entre parado e em movimento.
 
 function registerNoAttempt(source){
 
@@ -1005,11 +1072,24 @@ function registerNoAttempt(source){
     firstNoAttemptAt=new Date().toISOString();
   }
 
+  // Continua enviando todas as tentativas ao Telegram.
   notifyOwner('no_attempt',{source});
 
-  if(noAttempts>=1){
+  // Primeira tentativa: inicia o movimento.
+  // Próxima tentativa: para e volta ao início.
+  // Próxima: inicia novamente.
+  if(!initialPositionSaved || !animationRunning){
+
     startNoAnimation();
+
+  }else{
+
+    stopNoAnimation();
+
   }
+
+  // A partir da sexta tentativa, mostra a mensagem.
+  showNoMessage();
 }
 
 // Registro de toques e cliques.
@@ -1076,14 +1156,28 @@ document.addEventListener('keydown',e=>{
 
 window.addEventListener('resize',()=>{
 
-  if(!animationRunning) return;
+  if(!initialPositionSaved) return;
 
   const limits=getLimits();
 
-  x=Math.max(limits.minX,Math.min(x,limits.maxX));
-  y=Math.max(limits.minY,Math.min(y,limits.maxY));
+  // Mantém a posição inicial dentro da tela.
+  initialX=Math.max(limits.minX,Math.min(initialX,limits.maxX));
+  initialY=Math.max(limits.minY,Math.min(initialY,limits.maxY));
 
-  noButton.style.transform=`translate3d(${x}px,${y}px,0)`;
+  if(animationRunning){
+
+    x=Math.max(limits.minX,Math.min(x,limits.maxX));
+    y=Math.max(limits.minY,Math.min(y,limits.maxY));
+
+    noButton.style.transform=`translate3d(${x}px,${y}px,0)`;
+
+  }else{
+
+    x=initialX;
+    y=initialY;
+
+    noButton.style.transform=`translate3d(${initialX}px,${initialY}px,0)`;
+  }
 });
 </script>
 
