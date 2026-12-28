@@ -267,8 +267,6 @@ let animationFrame=null;
 
 let x=0;
 let y=0;
-let targetX=0;
-let targetY=0;
 
 let directionX=1;
 let directionY=1;
@@ -296,7 +294,7 @@ function notifyOwner(eventName,extra={}){
   }).catch(err=>console.error('Erro na notificação:',err));
 }
 
-// Define os limites da tela.
+// Limites de movimentação.
 function getLimits(){
 
   const margin=12;
@@ -309,14 +307,13 @@ function getLimits(){
   };
 }
 
-// Inicia o movimento contínuo e suave.
+// Inicia a animação contínua.
 function startNoAnimation(){
 
   if(animationRunning) return;
 
   animationRunning=true;
 
-  // Converte a posição original do botão para coordenadas da tela.
   const rect=noButton.getBoundingClientRect();
 
   x=rect.left;
@@ -328,18 +325,13 @@ function startNoAnimation(){
 
   noButton.style.transform=`translate3d(${x}px,${y}px,0)`;
 
-  const limits=getLimits();
-
-  targetX=limits.minX;
-  targetY=limits.minY;
-
   directionX=1;
   directionY=1;
 
   animateNoButton();
 }
 
-// Movimento quadro a quadro.
+// Movimento suave e contínuo.
 function animateNoButton(){
 
   if(!animationRunning) return;
@@ -349,7 +341,6 @@ function animateNoButton(){
   x+=speedX*directionX;
   y+=speedY*directionY;
 
-  // Bate nas laterais e muda de direção.
   if(x>=limits.maxX){
     x=limits.maxX;
     directionX=-1;
@@ -360,7 +351,6 @@ function animateNoButton(){
     directionX=1;
   }
 
-  // Sobe e desce.
   if(y>=limits.maxY){
     y=limits.maxY;
     directionY=-1;
@@ -376,7 +366,7 @@ function animateNoButton(){
   animationFrame=requestAnimationFrame(animateNoButton);
 }
 
-// Registra as tentativas.
+// Registra cada tentativa e inicia a animação no primeiro toque.
 function registerNoAttempt(source){
 
   noAttempts++;
@@ -387,19 +377,19 @@ function registerNoAttempt(source){
 
   notifyOwner('no_attempt',{source});
 
-  // Começa a animação somente na segunda tentativa.
-  if(noAttempts>=2){
+  // AGORA COMEÇA A FUGIR JÁ NA PRIMEIRA TENTATIVA.
+  if(noAttempts>=1){
     startNoAnimation();
   }
 }
 
-// Registra os toques.
+// Registro de toques e cliques.
 noButton.addEventListener('pointerdown',e=>{
   e.preventDefault();
   registerNoAttempt('touch_or_pointer');
 });
 
-// Evita registrar duas vezes o mesmo clique.
+// Ativação pelo teclado sem duplicar os cliques.
 noButton.addEventListener('click',e=>{
   e.preventDefault();
 
@@ -450,7 +440,7 @@ document.addEventListener('keydown',e=>{
   }
 });
 
-// Ajusta a posição caso a tela mude de tamanho.
+// Ajusta a posição ao redimensionar a tela.
 window.addEventListener('resize',()=>{
 
   if(!animationRunning) return;
