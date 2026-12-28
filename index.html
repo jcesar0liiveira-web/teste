@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080e20">
+<meta name="theme-color" content="#080d20">
 
 <title>Uma página especial</title>
 <meta name="description" content="Preparei uma pequena surpresa.">
@@ -14,14 +14,24 @@
 <meta property="og:description" content="Tem algo especial esperando por você. ❤️">
 <meta property="og:url" content="https://jcesar0liiveira-web.github.io/teste/">
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
 <style>
 :root{
-  --pink:#ff6f9f;
-  --ink:#63384c;
+  --pink:#ff347d;
+  --pink-light:#ff8bb7;
+  --wine:#641d45;
+  --ink:#382033;
 }
 
 *{
   box-sizing:border-box;
+}
+
+html{
+  min-height:100%;
 }
 
 body{
@@ -30,15 +40,17 @@ body{
   min-height:100svh;
   display:grid;
   place-items:center;
+  padding:24px 16px;
   overflow:hidden;
-  padding:22px;
   color:var(--ink);
-  font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;
-  background:#080e20;
+  font-family:'Nunito',sans-serif;
+  background:#080d20;
   position:relative;
 }
 
-/* PAISAGEM NOTURNA */
+/* =================================
+   CENÁRIO NOTURNO
+================================= */
 
 .landscape{
   position:fixed;
@@ -46,71 +58,118 @@ body{
   z-index:0;
   overflow:hidden;
   background:
-    radial-gradient(ellipse at 75% 35%,#29375e 0%,transparent 35%),
-    radial-gradient(ellipse at 20% 45%,#253052 0%,transparent 40%),
-    linear-gradient(180deg,#050817 0%,#101a36 48%,#26304b 75%,#080e1b 100%);
+    radial-gradient(ellipse at 50% 38%,#303b65 0%,transparent 48%),
+    linear-gradient(180deg,#050817 0%,#101a38 50%,#222d48 78%,#080e1b 100%);
 }
 
-/* Estrelas e Via Láctea */
+/* Estrelas */
 
 .stars{
   position:absolute;
   inset:0;
   background-image:
-    radial-gradient(2px 2px at 10% 15%,#fff 99%,transparent),
-    radial-gradient(1px 1px at 20% 35%,#fff 99%,transparent),
-    radial-gradient(2px 2px at 30% 10%,#d9e6ff 99%,transparent),
-    radial-gradient(1px 1px at 42% 24%,#fff 99%,transparent),
-    radial-gradient(2px 2px at 55% 12%,#fff 99%,transparent),
-    radial-gradient(1px 1px at 65% 30%,#fff 99%,transparent),
-    radial-gradient(2px 2px at 78% 18%,#dce7ff 99%,transparent),
-    radial-gradient(1px 1px at 90% 35%,#fff 99%,transparent),
-    radial-gradient(2px 2px at 15% 55%,#fff 99%,transparent),
-    radial-gradient(1px 1px at 35% 48%,#fff 99%,transparent),
-    radial-gradient(2px 2px at 50% 42%,#fff 99%,transparent),
-    radial-gradient(1px 1px at 72% 52%,#fff 99%,transparent),
-    radial-gradient(2px 2px at 88% 60%,#fff 99%,transparent);
+    radial-gradient(2px 2px at 8% 12%,#fff 98%,transparent),
+    radial-gradient(1px 1px at 17% 29%,#fff 98%,transparent),
+    radial-gradient(2px 2px at 27% 9%,#dce6ff 98%,transparent),
+    radial-gradient(1px 1px at 36% 21%,#fff 98%,transparent),
+    radial-gradient(2px 2px at 45% 8%,#fff 98%,transparent),
+    radial-gradient(1px 1px at 54% 29%,#fff 98%,transparent),
+    radial-gradient(2px 2px at 67% 12%,#fff 98%,transparent),
+    radial-gradient(1px 1px at 78% 24%,#fff 98%,transparent),
+    radial-gradient(2px 2px at 90% 11%,#dce6ff 98%,transparent),
+    radial-gradient(1px 1px at 95% 37%,#fff 98%,transparent),
+    radial-gradient(2px 2px at 12% 44%,#fff 98%,transparent),
+    radial-gradient(1px 1px at 30% 39%,#fff 98%,transparent),
+    radial-gradient(2px 2px at 62% 43%,#fff 98%,transparent),
+    radial-gradient(1px 1px at 85% 48%,#fff 98%,transparent);
   background-size:100% 100%;
 }
 
-.stars::after{
+/* Via Láctea */
+
+.milky-way{
+  position:absolute;
+  width:130%;
+  height:65%;
+  top:-8%;
+  left:-15%;
+  background:
+    radial-gradient(ellipse at center,
+      #c4c5ff24 0%,
+      #a8a9df17 20%,
+      #9298d00b 38%,
+      transparent 65%);
+  filter:blur(18px);
+  transform:rotate(-28deg);
+}
+
+.milky-way::after{
   content:"";
   position:absolute;
-  inset:-20%;
+  inset:0;
   background:
-    radial-gradient(ellipse at 48% 30%,
-      #ffffff28 0%,
-      #9da9e52a 10%,
-      #8b96d01a 20%,
-      transparent 42%);
-  transform:rotate(-28deg);
-  filter:blur(12px);
+    radial-gradient(2px 2px at 20% 30%,#fff 98%,transparent),
+    radial-gradient(1px 1px at 40% 45%,#fff 98%,transparent),
+    radial-gradient(2px 2px at 55% 20%,#fff 98%,transparent),
+    radial-gradient(1px 1px at 70% 55%,#fff 98%,transparent),
+    radial-gradient(2px 2px at 85% 38%,#fff 98%,transparent);
 }
 
 /* Lua */
 
 .moon{
   position:absolute;
-  width:75px;
-  height:75px;
-  right:12%;
-  top:12%;
+  top:9%;
+  right:11%;
+  width:76px;
+  height:76px;
   border-radius:50%;
-  background:radial-gradient(circle at 35% 35%,#fffde8,#e6d9bd 65%,#b9a98c);
-  box-shadow:0 0 35px #fff4c855,0 0 90px #d6d9ff25;
+  background:
+    radial-gradient(circle at 35% 32%,#fffde9,#e8dfc8 65%,#b9b4a7);
+  box-shadow:
+    0 0 22px #fff5d877,
+    0 0 70px #dce4ff44;
 }
 
-/* Montanhas */
+.moon::after{
+  content:"";
+  position:absolute;
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  background:
+    radial-gradient(circle at 65% 30%,#b8ae9c55 0 5px,transparent 6px),
+    radial-gradient(circle at 35% 65%,#b8ae9c44 0 7px,transparent 8px),
+    radial-gradient(circle at 70% 75%,#b8ae9c44 0 4px,transparent 5px);
+}
+
+/* Estrela cadente */
+
+.shooting-star{
+  position:absolute;
+  top:18%;
+  right:22%;
+  width:100px;
+  height:2px;
+  transform:rotate(-35deg);
+  background:linear-gradient(90deg,transparent,#ffffff,#fff);
+  opacity:.8;
+  filter:drop-shadow(0 0 5px white);
+}
+
+/* Montanhas ao fundo */
 
 .mountain-back{
   position:absolute;
-  bottom:13%;
-  width:100%;
-  height:42%;
-  background:linear-gradient(145deg,#283653,#111b31);
+  bottom:17%;
+  left:-5%;
+  width:110%;
+  height:43%;
+  background:linear-gradient(145deg,#34415e,#17243c 65%,#111b31);
   clip-path:polygon(
-    0 65%,12% 25%,22% 60%,38% 8%,51% 58%,
-    66% 20%,78% 55%,91% 15%,100% 55%,
+    0 66%,10% 42%,19% 53%,30% 13%,
+    39% 51%,50% 28%,61% 58%,73% 14%,
+    84% 50%,94% 26%,100% 48%,
     100% 100%,0 100%
   );
 }
@@ -118,153 +177,237 @@ body{
 .mountain-front{
   position:absolute;
   bottom:0;
-  width:100%;
-  height:37%;
-  background:linear-gradient(180deg,#18243a,#080e1b);
+  left:-5%;
+  width:110%;
+  height:33%;
+  background:linear-gradient(180deg,#202d45,#0b1323 80%);
   clip-path:polygon(
-    0 25%,13% 48%,27% 18%,42% 50%,
-    57% 20%,72% 47%,87% 15%,100% 38%,
-    100% 100%,0 100%
+    0 45%,12% 19%,24% 52%,37% 25%,
+    48% 54%,62% 17%,76% 49%,88% 20%,
+    100% 43%,100% 100%,0 100%
   );
 }
 
-/* Luzes distantes da cidade */
+/* Luzes da cidade distante */
 
 .city-lights{
   position:absolute;
   bottom:24%;
   right:0;
-  width:45%;
-  height:100px;
+  width:48%;
+  height:90px;
   background:
-    radial-gradient(circle at 10% 60%,#ffcf83 1px,transparent 3px),
-    radial-gradient(circle at 25% 40%,#ffd58a 1px,transparent 3px),
-    radial-gradient(circle at 38% 70%,#ffcf83 1px,transparent 3px),
-    radial-gradient(circle at 52% 35%,#ffe1a0 1px,transparent 3px),
-    radial-gradient(circle at 70% 60%,#ffcf83 1px,transparent 3px),
-    radial-gradient(circle at 88% 30%,#ffe1a0 1px,transparent 3px);
-  background-size:100% 100%;
-  filter:drop-shadow(0 0 5px #ffb85b);
+    radial-gradient(circle at 10% 60%,#ffdb91 1px,transparent 3px),
+    radial-gradient(circle at 22% 35%,#ffd18a 1px,transparent 3px),
+    radial-gradient(circle at 38% 70%,#ffe5a4 1px,transparent 3px),
+    radial-gradient(circle at 51% 40%,#ffca75 1px,transparent 3px),
+    radial-gradient(circle at 68% 65%,#ffdb91 1px,transparent 3px),
+    radial-gradient(circle at 82% 30%,#ffe5a4 1px,transparent 3px),
+    radial-gradient(circle at 95% 55%,#ffca75 1px,transparent 3px);
+  filter:drop-shadow(0 0 5px #ffbb62);
 }
 
-/* Silhueta de árvores */
+/* Silhuetas de árvores */
 
-.trees{
+.forest{
   position:absolute;
   bottom:0;
-  left:0;
   width:100%;
-  height:26%;
-  background:
-    linear-gradient(135deg,transparent 48%,#080d18 49% 52%,transparent 53%) 0 0/45px 75px repeat-x,
-    linear-gradient(180deg,transparent 0%,#080d18 35%);
-  opacity:.9;
+  height:27%;
+  background:linear-gradient(180deg,transparent,#080d19 40%);
 }
 
-/* CARTÃO */
+.forest::before,
+.forest::after{
+  content:"";
+  position:absolute;
+  bottom:0;
+  width:100px;
+  height:100%;
+  background:#070c17;
+  clip-path:polygon(
+    50% 0,25% 35%,37% 35%,12% 68%,
+    30% 68%,0 100%,100% 100%,70% 68%,
+    88% 68%,63% 35%,75% 35%
+  );
+}
+
+.forest::before{
+  left:-10px;
+  transform:scale(1.15);
+}
+
+.forest::after{
+  right:0;
+  transform:scale(.85);
+}
+
+/* =================================
+   CARTÃO PRINCIPAL
+================================= */
 
 .card{
   width:min(100%,470px);
   position:relative;
   z-index:1;
-  padding:34px 25px 29px;
+  padding:35px 27px 29px;
   text-align:center;
-  border:1px solid #ffffff70;
-  border-radius:30px;
-  background:rgba(255,255,255,.88);
+  border:1px solid #ffffff85;
+  border-radius:34px;
+
+  background:
+    linear-gradient(135deg,
+      rgba(255,255,255,.83),
+      rgba(239,224,247,.76));
+
   box-shadow:
-    0 18px 55px #00000045,
-    0 0 35px #e6c5ff20;
-  backdrop-filter:blur(15px);
-  -webkit-backdrop-filter:blur(15px);
+    0 20px 65px #00000055,
+    0 0 30px #ffb5d72a,
+    inset 0 1px 2px #ffffff;
+
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
 }
+
+/* Coração superior */
 
 .heart{
   display:inline-grid;
   place-items:center;
-  width:76px;
-  height:76px;
-  margin-bottom:12px;
+  width:78px;
+  height:78px;
+  margin-top:-2px;
+  margin-bottom:10px;
   border-radius:50%;
-  background:#ffe1ec;
-  font-size:39px;
-  animation:pulse 1.5s infinite;
+  border:2px solid #ff9ac0;
+  background:linear-gradient(145deg,#ff8eb7,#ed3478);
+  color:white;
+  font-size:42px;
+  box-shadow:
+    0 0 20px #ff5d9b88,
+    inset 0 2px 5px #ffffff88;
+  animation:pulse 1.6s infinite;
 }
+
+/* Título manuscrito */
 
 h1{
-  margin:4px 0 10px;
-  color:#c74778;
-  font-size:clamp(28px,7vw,36px);
+  margin:0 0 12px;
+  color:#8e204e;
+  font-family:'Dancing Script',cursive;
+  font-size:clamp(42px,10vw,54px);
+  font-weight:700;
+  line-height:1.1;
+  text-shadow:0 2px 1px #ffffff80;
 }
 
+/* Texto */
+
 .intro{
-  margin:0 auto 25px;
-  max-width:340px;
+  margin:0 auto 24px;
+  max-width:345px;
+  color:#43273b;
   font-size:16px;
+  font-weight:700;
   line-height:1.55;
 }
 
+/* Pergunta */
+
 .question{
-  margin:0 0 26px;
-  color:#8e3e60;
-  font-size:clamp(21px,5.5vw,27px);
-  line-height:1.35;
-  font-weight:800;
+  margin:0 0 29px;
+  color:#661d43;
+  font-family:'Dancing Script',cursive;
+  font-size:clamp(29px,7vw,37px);
+  font-weight:700;
+  line-height:1.2;
+  text-shadow:0 1px 1px #ffffff80;
 }
 
+/* =================================
+   BOTÕES
+================================= */
+
 .buttons{
-  min-height:62px;
+  min-height:70px;
   display:flex;
   justify-content:center;
   align-items:center;
-  gap:18px;
+  gap:17px;
   position:relative;
 }
 
 button{
   border:0;
   border-radius:999px;
-  padding:14px 27px;
+  padding:15px 29px;
   color:white;
-  font:inherit;
-  font-size:17px;
-  font-weight:800;
+  font-family:'Nunito',sans-serif;
+  font-size:18px;
+  font-weight:900;
   cursor:pointer;
-  box-shadow:0 7px 16px #aa436d2e;
+  box-shadow:
+    0 7px 16px #49243e35,
+    inset 0 1px 2px #ffffff90;
   -webkit-tap-highlight-color:transparent;
   touch-action:manipulation;
 }
 
+/* SIM */
+
 #yes{
-  background:linear-gradient(135deg,#ff7aa7,#ed4f88);
-  transition:transform .18s;
+  background:linear-gradient(180deg,#ff639d 0%,#f51c69 100%);
+  border:1px solid #ff9abc;
+  box-shadow:
+    0 7px 18px #ec39736b,
+    inset 0 2px 4px #ffffff80,
+    inset 0 -3px 5px #c9004d55;
+  transition:transform .2s,box-shadow .2s;
 }
 
 #yes:hover{
-  transform:translateY(-2px) scale(1.04);
+  transform:translateY(-3px) scale(1.05);
+  box-shadow:
+    0 10px 25px #ed367b88,
+    inset 0 2px 4px #ffffff90;
 }
 
+/* NÃO */
+
 #no{
-  background:#8f8794;
+  background:linear-gradient(180deg,#a99aa9,#746779);
+  border:1px solid #d3bfd2;
   white-space:nowrap;
   z-index:3;
   will-change:transform;
+  box-shadow:
+    0 7px 17px #34283d45,
+    inset 0 2px 4px #ffffff80,
+    inset 0 -3px 5px #51435455;
 }
 
+/* Texto inferior */
+
 .hint{
-  margin:20px 0 0;
-  color:#a77b8e;
-  font-size:12px;
+  margin:21px 0 0;
+  color:#70445d;
+  font-size:15px;
+  font-weight:800;
 }
 
 .privacy{
-  margin:15px 0 0;
-  color:#997b88;
+  margin:19px 0 0;
+  padding-top:15px;
+  border-top:1px solid #a67c9955;
+  color:#705368;
   font-size:11px;
-  line-height:1.45;
+  font-weight:700;
+  line-height:1.5;
 }
 
-/* RESULTADO */
+/* =================================
+   JANELA DE RESULTADO
+================================= */
 
 .result{
   display:none;
@@ -273,8 +416,9 @@ button{
   z-index:5;
   place-items:center;
   padding:22px;
-  background:#080e20c9;
-  backdrop-filter:blur(8px);
+  background:#080d20c9;
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
   text-align:center;
 }
 
@@ -285,46 +429,61 @@ button{
 .result-box{
   width:min(100%,440px);
   padding:35px 25px;
-  border-radius:28px;
-  background:rgba(255,255,255,.94);
-  box-shadow:0 18px 55px #00000050;
+  border:1px solid #ffffffa0;
+  border-radius:34px;
+  background:linear-gradient(145deg,#fff7fcf2,#eadff1f2);
+  box-shadow:
+    0 20px 65px #00000065,
+    0 0 35px #ff83b94d;
   animation:pop .45s;
 }
 
 .result-box h2{
-  color:#d94d82;
-  font-size:31px;
+  color:#a82b61;
+  font-family:'Dancing Script',cursive;
+  font-size:43px;
+  font-weight:700;
   margin:0 0 12px;
 }
 
 .result-box p{
+  color:#54334a;
+  font-size:15px;
+  font-weight:700;
   line-height:1.6;
 }
 
 .big-heart{
-  font-size:60px;
+  font-size:62px;
   animation:pulse 1s infinite;
 }
 
 .close{
   margin-top:12px;
-  background:#ed6595;
-  font-size:14px;
+  padding:13px 29px;
+  background:linear-gradient(180deg,#ff76aa,#ed3279);
+  border:1px solid #ffb0cd;
+  box-shadow:0 7px 17px #ed367b55;
+  font-size:15px;
 }
 
-/* CORAÇÕES */
+/* Corações flutuantes */
 
 .float-heart{
   position:fixed;
   z-index:4;
   pointer-events:none;
   animation:rise 2.5s forwards;
-  font-size:22px;
+  font-size:24px;
 }
+
+/* =================================
+   ANIMAÇÕES
+================================= */
 
 @keyframes pulse{
   0%,100%{transform:scale(1)}
-  50%{transform:scale(1.1)}
+  50%{transform:scale(1.09)}
 }
 
 @keyframes pop{
@@ -337,11 +496,98 @@ button{
   to{opacity:0;transform:translateY(-170px) rotate(25deg)}
 }
 
-@media(max-width:380px){
-  .card{padding:28px 17px 24px}
-  .buttons{gap:12px}
-  button{padding:13px 22px}
-  .moon{width:55px;height:55px}
+/* =================================
+   CELULARES
+================================= */
+
+@media(max-width:420px){
+
+  body{
+    padding:16px 13px;
+  }
+
+  .card{
+    padding:29px 19px 25px;
+    border-radius:29px;
+  }
+
+  .heart{
+    width:68px;
+    height:68px;
+    font-size:36px;
+  }
+
+  h1{
+    font-size:45px;
+  }
+
+  .intro{
+    font-size:15px;
+  }
+
+  .question{
+    font-size:31px;
+    margin-bottom:23px;
+  }
+
+  .buttons{
+    gap:12px;
+  }
+
+  button{
+    padding:14px 23px;
+    font-size:16px;
+  }
+
+  .moon{
+    width:54px;
+    height:54px;
+  }
+
+  .city-lights{
+    bottom:22%;
+  }
+}
+
+@media(max-height:700px){
+
+  body{
+    overflow-y:auto;
+    align-items:center;
+  }
+
+  .card{
+    padding-top:23px;
+    padding-bottom:22px;
+  }
+
+  .heart{
+    width:58px;
+    height:58px;
+    font-size:31px;
+    margin-bottom:5px;
+  }
+
+  h1{
+    font-size:39px;
+  }
+
+  .intro{
+    margin-bottom:16px;
+  }
+
+  .question{
+    margin-bottom:19px;
+  }
+
+  .hint{
+    margin-top:14px;
+  }
+
+  .privacy{
+    margin-top:12px;
+    padding-top:10px;
+  }
 }
 
 @media(prefers-reduced-motion:reduce){
@@ -355,18 +601,22 @@ button{
 
 <body>
 
-<!-- PAISAGEM -->
+<!-- CENÁRIO -->
 <div class="landscape" aria-hidden="true">
   <div class="stars"></div>
+  <div class="milky-way"></div>
   <div class="moon"></div>
+  <div class="shooting-star"></div>
   <div class="mountain-back"></div>
   <div class="city-lights"></div>
   <div class="mountain-front"></div>
-  <div class="trees"></div>
+  <div class="forest"></div>
 </div>
 
+<!-- CONVITE -->
 <main class="card">
-  <div class="heart" aria-hidden="true">💗</div>
+
+  <div class="heart" aria-hidden="true">❤️</div>
 
   <h1>Oi, Grazy!</h1>
 
@@ -374,27 +624,38 @@ button{
     Eu estava pensando em uma pessoa especial… e resolvi fazer esse convite de um jeito diferente. 😊
   </p>
 
-  <p class="question">Que tal a gente sair qualquer dia desses? 🙃❤️</p>
+  <p class="question">
+    Que tal a gente sair qualquer dia desses? 🙃❤️
+  </p>
 
   <div class="buttons" id="buttonArea">
     <button id="yes" type="button">SIM ❤️</button>
     <button id="no" type="button" aria-label="Não — botão que foge">NÃO 🙈</button>
   </div>
 
-  <p class="hint">Escolha com carinho… 💕</p>
+  <p class="hint">Escolha com carinho... 💕</p>
 
   <p class="privacy">
     As interações com os botões deste convite são registradas para o organizador. Sua resposta sincera será respeitada. ❤️
   </p>
+
 </main>
 
+<!-- RESULTADO -->
 <section class="result" id="result" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+
   <div class="result-box">
+
     <div class="big-heart" aria-hidden="true">🥰💐</div>
+
     <h2 id="resultTitle">Aeeee, Grazy!</h2>
+
     <p>Você acabou de deixar meu dia muito mais feliz! ❤️</p>
+
     <p>Agora só falta a gente combinar esse passeio. Prometo caprichar no convite! 😊</p>
+
     <button class="close" id="close" type="button">Fechar 💗</button>
+
   </div>
 </section>
 
