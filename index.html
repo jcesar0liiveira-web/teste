@@ -1,10 +1,19 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fff0f5">
-<title> convite💗</title>
+
+<title>Uma página especial</title>
+<meta name="description" content="Preparei uma pequena surpresa.">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Uma página especial">
+<meta property="og:description" content="Tem algo especial esperando por você. ❤️">
+<meta property="og:url" content="https://jcesar0liiveira-web.github.io/teste/">
+
 <style>
 :root{--pink:#ff6f9f;--ink:#63384c}
 *{box-sizing:border-box}
@@ -49,6 +58,7 @@ button{border:0;border-radius:999px;padding:14px 27px;color:white;font:inherit;f
   <p class="hint">Escolha com carinho… 💕</p>
   <p class="privacy">As interações com os botões deste convite são registradas para o organizador. Sua resposta sincera será respeitada. ❤️</p>
 </main>
+
 <section class="result" id="result" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
   <div class="result-box">
     <div class="big-heart" aria-hidden="true">🥰💐</div>
@@ -58,12 +68,8 @@ button{border:0;border-radius:999px;padding:14px 27px;color:white;font:inherit;f
     <button class="close" id="close" type="button">Fechar 💗</button>
   </div>
 </section>
+
 <script>
-/*
-  PASSO OBRIGATÓRIO:
-  Depois de publicar o Apps Script, cole a URL do Web App abaixo.
-  Exemplo: https://script.google.com/macros/s/SEU_ID/exec
-*/
 const TELEGRAM_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyuwcKgLG_R-pVP2gi966XLZ-fUJU18-q_A7-nL1kf8WnZ2eVGrtFHz7LuKitzMttQyqQ/exec";
 
 const yesButton=document.getElementById('yes');
@@ -87,7 +93,6 @@ function notifyOwner(eventName, extra={}) {
     timestamp:new Date().toISOString(),
     ...extra
   };
-  // text/plain evita preflight CORS; o Apps Script recebe o POST e envia ao Telegram.
   fetch(TELEGRAM_WEB_APP_URL,{
     method:'POST',
     mode:'no-cors',
@@ -108,27 +113,28 @@ function moveNoButton() {
   noButton.style.top=`${y}px`;
   noButton.style.zIndex='3';
 }
+
 function registerNoAttempt(source) {
   noAttempts++;
   if(!firstNoAttemptAt) firstNoAttemptAt=new Date().toISOString();
-  // Notifica a primeira tentativa e atualiza a contagem nas seguintes.
   notifyOwner('no_attempt',{source});
   moveNoButton();
 }
-// No computador, registra quando o cursor chega ao botão (tentativa de aproximação/clique).
+
 noButton.addEventListener('pointerenter',e=>{
   if(e.pointerType==='mouse') registerNoAttempt('mouse_hover');
 });
-// No celular/tablet, registra o toque e foge antes de ativar um clique normal.
+
 noButton.addEventListener('pointerdown',e=>{
   e.preventDefault();
   registerNoAttempt('touch_or_pointer');
 });
+
 noButton.addEventListener('click',e=>{
   e.preventDefault();
-  // Salvaguarda para navegadores que disparem click sem pointerdown.
   if(noAttempts===0) registerNoAttempt('click_fallback');
 });
+
 function celebrate(){
   result.classList.add('show');
   if(!sentYes){
@@ -146,9 +152,12 @@ function celebrate(){
     setTimeout(()=>heart.remove(),3300);
   }
 }
+
 yesButton.addEventListener('click',celebrate);
 closeButton.addEventListener('click',()=>result.classList.remove('show'));
-document.addEventListener('keydown',e=>{if(e.key==='Escape')result.classList.remove('show')});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')result.classList.remove('show');
+});
 </script>
 </body>
 </html>
