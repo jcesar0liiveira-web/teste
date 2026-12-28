@@ -20,19 +20,15 @@
 
 <style>
 :root{
-  --pink:#ff347d;
-  --pink-light:#ff8bb7;
-  --wine:#641d45;
+  --pink:#ff3985;
+  --pink-light:#ff9bc4;
+  --purple:#a77bff;
   --ink:#382033;
 }
 
-*{
-  box-sizing:border-box;
-}
+*{box-sizing:border-box}
 
-html{
-  min-height:100%;
-}
+html{min-height:100%}
 
 body{
   margin:0;
@@ -46,20 +42,75 @@ body{
   font-family:'Nunito',sans-serif;
   background:#080d20;
   position:relative;
+  isolation:isolate;
 }
 
 /* =================================
-   CENÁRIO NOTURNO
+   CENÁRIO COM PROFUNDIDADE
 ================================= */
 
 .landscape{
   position:fixed;
   inset:0;
-  z-index:0;
+  z-index:-5;
   overflow:hidden;
   background:
-    radial-gradient(ellipse at 50% 38%,#303b65 0%,transparent 48%),
-    linear-gradient(180deg,#050817 0%,#101a38 50%,#222d48 78%,#080e1b 100%);
+    radial-gradient(ellipse at 50% 42%,#35416c 0%,transparent 48%),
+    linear-gradient(180deg,#050817 0%,#101832 48%,#202c49 78%,#080d19 100%);
+}
+
+.landscape::before{
+  content:"";
+  position:absolute;
+  inset:-30%;
+  background:
+    radial-gradient(ellipse at 25% 35%,#9a68ff38,transparent 35%),
+    radial-gradient(ellipse at 75% 30%,#ff5e9b20,transparent 35%),
+    radial-gradient(ellipse at 50% 70%,#3e83ff24,transparent 40%);
+  filter:blur(35px);
+  animation:ambient 13s ease-in-out infinite alternate;
+}
+
+.landscape::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,transparent 40%,#080d2066 100%);
+  pointer-events:none;
+}
+
+/* Aurora */
+
+.aurora{
+  position:absolute;
+  width:130%;
+  height:55%;
+  top:0;
+  left:-15%;
+  filter:blur(38px);
+  opacity:.65;
+  background:
+    linear-gradient(120deg,
+      transparent 10%,
+      #6e64ff20 25%,
+      #7b8cff38 40%,
+      #ec7ac72b 55%,
+      #5d9bff25 70%,
+      transparent 90%);
+  transform:rotate(-12deg);
+  animation:aurora 16s ease-in-out infinite alternate;
+}
+
+.aurora.two{
+  top:12%;
+  left:-35%;
+  width:150%;
+  height:38%;
+  opacity:.45;
+  filter:blur(55px);
+  background:linear-gradient(100deg,
+    transparent,#7e56ff35,#ff8bbd26,transparent);
+  animation:auroraTwo 19s ease-in-out infinite alternate;
 }
 
 /* Estrelas */
@@ -82,37 +133,21 @@ body{
     radial-gradient(1px 1px at 30% 39%,#fff 98%,transparent),
     radial-gradient(2px 2px at 62% 43%,#fff 98%,transparent),
     radial-gradient(1px 1px at 85% 48%,#fff 98%,transparent);
-  background-size:100% 100%;
+  animation:twinkle 5s ease-in-out infinite alternate;
 }
 
-/* Via Láctea */
-
-.milky-way{
-  position:absolute;
-  width:130%;
-  height:65%;
-  top:-8%;
-  left:-15%;
-  background:
-    radial-gradient(ellipse at center,
-      #c4c5ff24 0%,
-      #a8a9df17 20%,
-      #9298d00b 38%,
-      transparent 65%);
-  filter:blur(18px);
-  transform:rotate(-28deg);
-}
-
-.milky-way::after{
-  content:"";
+.stars-extra{
   position:absolute;
   inset:0;
-  background:
-    radial-gradient(2px 2px at 20% 30%,#fff 98%,transparent),
-    radial-gradient(1px 1px at 40% 45%,#fff 98%,transparent),
-    radial-gradient(2px 2px at 55% 20%,#fff 98%,transparent),
-    radial-gradient(1px 1px at 70% 55%,#fff 98%,transparent),
-    radial-gradient(2px 2px at 85% 38%,#fff 98%,transparent);
+  background-image:
+    radial-gradient(1px 1px at 12% 65%,#fff 98%,transparent),
+    radial-gradient(2px 2px at 23% 75%,#fff 98%,transparent),
+    radial-gradient(1px 1px at 41% 61%,#fff 98%,transparent),
+    radial-gradient(2px 2px at 72% 67%,#fff 98%,transparent),
+    radial-gradient(1px 1px at 88% 76%,#fff 98%,transparent),
+    radial-gradient(1px 1px at 59% 84%,#fff 98%,transparent);
+  opacity:.7;
+  animation:twinkle 7s ease-in-out infinite alternate-reverse;
 }
 
 /* Lua */
@@ -124,18 +159,18 @@ body{
   width:76px;
   height:76px;
   border-radius:50%;
-  background:
-    radial-gradient(circle at 35% 32%,#fffde9,#e8dfc8 65%,#b9b4a7);
+  background:radial-gradient(circle at 35% 32%,#fffde9,#e8dfc8 65%,#b9b4a7);
   box-shadow:
     0 0 22px #fff5d877,
-    0 0 70px #dce4ff44;
+    0 0 70px #dce4ff44,
+    0 0 120px #dce4ff25;
+  animation:moonGlow 5s ease-in-out infinite alternate;
 }
 
 .moon::after{
   content:"";
   position:absolute;
-  width:100%;
-  height:100%;
+  inset:0;
   border-radius:50%;
   background:
     radial-gradient(circle at 65% 30%,#b8ae9c55 0 5px,transparent 6px),
@@ -147,17 +182,30 @@ body{
 
 .shooting-star{
   position:absolute;
-  top:18%;
+  top:20%;
   right:22%;
-  width:100px;
+  width:120px;
   height:2px;
   transform:rotate(-35deg);
   background:linear-gradient(90deg,transparent,#ffffff,#fff);
-  opacity:.8;
+  opacity:0;
   filter:drop-shadow(0 0 5px white);
+  animation:shooting 8s ease-in-out infinite;
 }
 
-/* Montanhas ao fundo */
+.shooting-star::after{
+  content:"";
+  position:absolute;
+  right:0;
+  top:-3px;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:white;
+  box-shadow:0 0 12px white;
+}
+
+/* Montanhas */
 
 .mountain-back{
   position:absolute;
@@ -165,13 +213,13 @@ body{
   left:-5%;
   width:110%;
   height:43%;
-  background:linear-gradient(145deg,#34415e,#17243c 65%,#111b31);
+  background:linear-gradient(145deg,#465273,#17243c 65%,#111b31);
   clip-path:polygon(
     0 66%,10% 42%,19% 53%,30% 13%,
     39% 51%,50% 28%,61% 58%,73% 14%,
-    84% 50%,94% 26%,100% 48%,
-    100% 100%,0 100%
+    84% 50%,94% 26%,100% 48%,100% 100%,0 100%
   );
+  filter:drop-shadow(0 -5px 15px #8c9dd022);
 }
 
 .mountain-front{
@@ -180,7 +228,7 @@ body{
   left:-5%;
   width:110%;
   height:33%;
-  background:linear-gradient(180deg,#202d45,#0b1323 80%);
+  background:linear-gradient(180deg,#293853,#0b1323 80%);
   clip-path:polygon(
     0 45%,12% 19%,24% 52%,37% 25%,
     48% 54%,62% 17%,76% 49%,88% 20%,
@@ -188,7 +236,7 @@ body{
   );
 }
 
-/* Luzes da cidade distante */
+/* Cidade */
 
 .city-lights{
   position:absolute;
@@ -205,9 +253,10 @@ body{
     radial-gradient(circle at 82% 30%,#ffe5a4 1px,transparent 3px),
     radial-gradient(circle at 95% 55%,#ffca75 1px,transparent 3px);
   filter:drop-shadow(0 0 5px #ffbb62);
+  animation:cityGlow 3s ease-in-out infinite alternate;
 }
 
-/* Silhuetas de árvores */
+/* Floresta */
 
 .forest{
   position:absolute;
@@ -232,15 +281,36 @@ body{
   );
 }
 
-.forest::before{
-  left:-10px;
-  transform:scale(1.15);
+.forest::before{left:-10px;transform:scale(1.15)}
+.forest::after{right:0;transform:scale(.85)}
+
+/* Partículas luminosas */
+
+.particles{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
 }
 
-.forest::after{
-  right:0;
-  transform:scale(.85);
+.particle{
+  position:absolute;
+  width:4px;
+  height:4px;
+  border-radius:50%;
+  background:#fff;
+  box-shadow:0 0 9px 2px #c9c4ff;
+  opacity:0;
+  animation:particleFloat 9s linear infinite;
 }
+
+.particle:nth-child(1){left:8%;bottom:5%;animation-delay:0s}
+.particle:nth-child(2){left:19%;bottom:12%;animation-delay:2s}
+.particle:nth-child(3){left:33%;bottom:4%;animation-delay:4s}
+.particle:nth-child(4){left:70%;bottom:7%;animation-delay:1s}
+.particle:nth-child(5){left:83%;bottom:12%;animation-delay:3s}
+.particle:nth-child(6){left:93%;bottom:4%;animation-delay:5s}
+.particle:nth-child(7){left:50%;bottom:2%;animation-delay:6s}
+.particle:nth-child(8){left:60%;bottom:14%;animation-delay:2.5s}
 
 /* =================================
    CARTÃO PRINCIPAL
@@ -252,44 +322,99 @@ body{
   z-index:1;
   padding:35px 27px 29px;
   text-align:center;
-  border:1px solid #ffffff85;
+  border:1px solid transparent;
   border-radius:34px;
-
   background:
-    linear-gradient(135deg,
-      rgba(255,255,255,.83),
-      rgba(239,224,247,.76));
-
+    linear-gradient(135deg,rgba(255,255,255,.86),rgba(239,224,247,.77)) padding-box,
+    linear-gradient(135deg,#ffffff,#ff9fc9,#b99cff,#ffffff) border-box;
   box-shadow:
-    0 20px 65px #00000055,
-    0 0 30px #ffb5d72a,
+    0 25px 80px #00000065,
+    0 0 35px #ff9acb35,
+    0 0 90px #a17bff20,
     inset 0 1px 2px #ffffff;
-
-  backdrop-filter:blur(18px);
-  -webkit-backdrop-filter:blur(18px);
+  backdrop-filter:blur(22px);
+  -webkit-backdrop-filter:blur(22px);
+  animation:cardEnter .9s cubic-bezier(.2,.8,.2,1) both;
+  transform-style:preserve-3d;
 }
 
-/* Coração superior */
+/* Luz animada nas bordas */
+
+.card::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  border-radius:inherit;
+  padding:2px;
+  background:linear-gradient(
+    120deg,
+    transparent 10%,
+    #ff8bb9 30%,
+    #ffffff 45%,
+    #a78bff 60%,
+    transparent 80%
+  );
+  background-size:250% 250%;
+  animation:borderGlow 6s linear infinite;
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+  pointer-events:none;
+}
+
+.card::after{
+  content:"";
+  position:absolute;
+  top:0;
+  left:12%;
+  width:76%;
+  height:1px;
+  background:linear-gradient(90deg,transparent,#fff,transparent);
+  opacity:.9;
+}
+
+/* Coração */
 
 .heart{
   display:inline-grid;
   place-items:center;
-  width:78px;
-  height:78px;
+  width:82px;
+  height:82px;
   margin-top:-2px;
   margin-bottom:10px;
   border-radius:50%;
-  border:2px solid #ff9ac0;
-  background:linear-gradient(145deg,#ff8eb7,#ed3478);
+  border:2px solid #ffb2ce;
+  background:linear-gradient(145deg,#ff9ac2,#ed3478);
   color:white;
   font-size:42px;
+  position:relative;
   box-shadow:
     0 0 20px #ff5d9b88,
+    0 0 45px #ff5d9b55,
+    0 0 75px #ff5d9b25,
     inset 0 2px 5px #ffffff88;
-  animation:pulse 1.6s infinite;
+  animation:pulse 1.7s ease-in-out infinite;
 }
 
-/* Título manuscrito */
+.heart::before{
+  content:"";
+  position:absolute;
+  inset:-9px;
+  border:1px solid #ff91bd88;
+  border-radius:50%;
+  animation:ringPulse 2.5s ease-out infinite;
+}
+
+.heart::after{
+  content:"";
+  position:absolute;
+  inset:-17px;
+  border:1px solid #ff91bd44;
+  border-radius:50%;
+  animation:ringPulse 2.5s ease-out infinite .8s;
+}
+
+/* Título */
 
 h1{
   margin:0 0 12px;
@@ -346,9 +471,6 @@ button{
   font-size:18px;
   font-weight:900;
   cursor:pointer;
-  box-shadow:
-    0 7px 16px #49243e35,
-    inset 0 1px 2px #ffffff90;
   -webkit-tap-highlight-color:transparent;
   touch-action:manipulation;
 }
@@ -356,21 +478,41 @@ button{
 /* SIM */
 
 #yes{
-  background:linear-gradient(180deg,#ff639d 0%,#f51c69 100%);
-  border:1px solid #ff9abc;
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(135deg,#ff79ae 0%,#ff347d 45%,#dc155e 100%);
+  border:1px solid #ffb1cf;
   box-shadow:
     0 7px 18px #ec39736b,
-    inset 0 2px 4px #ffffff80,
+    0 0 18px #ff4e9560,
+    0 0 38px #ff4e9530,
+    inset 0 2px 4px #ffffffa0,
     inset 0 -3px 5px #c9004d55;
-  transition:transform .2s,box-shadow .2s;
+  transition:transform .25s,box-shadow .25s;
+  animation:yesGlow 2.5s ease-in-out infinite;
+}
+
+#yes::before{
+  content:"";
+  position:absolute;
+  top:-50%;
+  left:-80%;
+  width:45%;
+  height:200%;
+  background:linear-gradient(90deg,transparent,#ffffff95,transparent);
+  transform:rotate(25deg);
+  animation:buttonShine 3.5s ease-in-out infinite;
 }
 
 #yes:hover{
-  transform:translateY(-3px) scale(1.05);
+  transform:translateY(-4px) scale(1.07);
   box-shadow:
-    0 10px 25px #ed367b88,
+    0 12px 28px #ed367b99,
+    0 0 28px #ff4e9599,
     inset 0 2px 4px #ffffff90;
 }
+
+#yes:active{transform:scale(.96)}
 
 /* NÃO */
 
@@ -386,7 +528,7 @@ button{
     inset 0 -3px 5px #51435455;
 }
 
-/* Texto inferior */
+/* Textos inferiores */
 
 .hint{
   margin:21px 0 0;
@@ -406,7 +548,7 @@ button{
 }
 
 /* =================================
-   JANELA DE RESULTADO
+   RESULTADO
 ================================= */
 
 .result{
@@ -416,26 +558,42 @@ button{
   z-index:5;
   place-items:center;
   padding:22px;
-  background:#080d20c9;
-  backdrop-filter:blur(12px);
-  -webkit-backdrop-filter:blur(12px);
+  background:#080d20d9;
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
   text-align:center;
 }
 
 .result.show{
   display:grid;
+  animation:overlayEnter .35s ease both;
 }
 
 .result-box{
+  position:relative;
+  overflow:hidden;
   width:min(100%,440px);
   padding:35px 25px;
-  border:1px solid #ffffffa0;
+  border:1px solid #ffffffb0;
   border-radius:34px;
-  background:linear-gradient(145deg,#fff7fcf2,#eadff1f2);
+  background:
+    radial-gradient(circle at 50% 0%,#ffb8d755,transparent 50%),
+    linear-gradient(145deg,#fff7fcf5,#eadff1f5);
   box-shadow:
     0 20px 65px #00000065,
-    0 0 35px #ff83b94d;
-  animation:pop .45s;
+    0 0 35px #ff83b94d,
+    0 0 80px #b58cff30;
+  animation:modalEnter .65s cubic-bezier(.2,.9,.3,1) both;
+}
+
+.result-box::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:10%;
+  width:80%;
+  height:2px;
+  background:linear-gradient(90deg,transparent,#ff5c9c,transparent);
 }
 
 .result-box h2{
@@ -455,6 +613,7 @@ button{
 
 .big-heart{
   font-size:62px;
+  filter:drop-shadow(0 0 15px #ff75ac80);
   animation:pulse 1s infinite;
 }
 
@@ -463,17 +622,21 @@ button{
   padding:13px 29px;
   background:linear-gradient(180deg,#ff76aa,#ed3279);
   border:1px solid #ffb0cd;
-  box-shadow:0 7px 17px #ed367b55;
+  box-shadow:0 7px 17px #ed367b55,0 0 20px #ff4e9540;
   font-size:15px;
+  transition:transform .2s;
 }
+
+.close:hover{transform:translateY(-3px)}
 
 /* Corações flutuantes */
 
 .float-heart{
   position:fixed;
-  z-index:4;
+  z-index:6;
   pointer-events:none;
-  animation:rise 2.5s forwards;
+  filter:drop-shadow(0 0 8px #ff8bb9);
+  animation:rise 2.8s ease-out forwards;
   font-size:24px;
 }
 
@@ -481,30 +644,100 @@ button{
    ANIMAÇÕES
 ================================= */
 
+@keyframes ambient{
+  from{transform:translate(-3%,-2%) scale(1)}
+  to{transform:translate(3%,3%) scale(1.15)}
+}
+
+@keyframes aurora{
+  from{transform:translateX(-7%) rotate(-12deg) scale(1)}
+  to{transform:translateX(8%) rotate(-5deg) scale(1.15)}
+}
+
+@keyframes auroraTwo{
+  from{transform:translateX(5%) rotate(8deg)}
+  to{transform:translateX(-8%) rotate(-8deg)}
+}
+
+@keyframes twinkle{
+  0%,100%{opacity:.55}
+  50%{opacity:1}
+}
+
+@keyframes moonGlow{
+  from{box-shadow:0 0 22px #fff5d877,0 0 70px #dce4ff44}
+  to{box-shadow:0 0 32px #fff5d899,0 0 100px #dce4ff66}
+}
+
+@keyframes shooting{
+  0%,65%,100%{opacity:0;transform:translate(0,0) rotate(-35deg)}
+  68%{opacity:1}
+  76%{opacity:0;transform:translate(-220px,130px) rotate(-35deg)}
+}
+
+@keyframes cityGlow{
+  from{opacity:.65}
+  to{opacity:1}
+}
+
+@keyframes particleFloat{
+  0%{opacity:0;transform:translateY(0) scale(.5)}
+  15%{opacity:.9}
+  75%{opacity:.7}
+  100%{opacity:0;transform:translateY(-65vh) scale(1.2)}
+}
+
+@keyframes cardEnter{
+  from{opacity:0;transform:translateY(35px) scale(.94);filter:blur(8px)}
+  to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+}
+
+@keyframes borderGlow{
+  0%{background-position:0% 50%}
+  100%{background-position:250% 50%}
+}
+
 @keyframes pulse{
   0%,100%{transform:scale(1)}
   50%{transform:scale(1.09)}
 }
 
-@keyframes pop{
-  from{opacity:0;transform:scale(.8)}
-  to{opacity:1;transform:scale(1)}
+@keyframes ringPulse{
+  0%{transform:scale(.85);opacity:.8}
+  100%{transform:scale(1.35);opacity:0}
+}
+
+@keyframes yesGlow{
+  0%,100%{filter:brightness(1)}
+  50%{filter:brightness(1.12)}
+}
+
+@keyframes buttonShine{
+  0%,60%{left:-80%}
+  85%,100%{left:140%}
+}
+
+@keyframes overlayEnter{
+  from{opacity:0}
+  to{opacity:1}
+}
+
+@keyframes modalEnter{
+  from{opacity:0;transform:translateY(25px) scale(.85);filter:blur(8px)}
+  to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
 }
 
 @keyframes rise{
-  from{opacity:1;transform:translateY(0) rotate(0)}
-  to{opacity:0;transform:translateY(-170px) rotate(25deg)}
+  from{opacity:1;transform:translateY(0) rotate(0) scale(.7)}
+  to{opacity:0;transform:translateY(-230px) rotate(35deg) scale(1.5)}
 }
 
 /* =================================
-   CELULARES
+   RESPONSIVIDADE
 ================================= */
 
 @media(max-width:420px){
-
-  body{
-    padding:16px 13px;
-  }
+  body{padding:16px 13px}
 
   .card{
     padding:29px 19px 25px;
@@ -517,22 +750,16 @@ button{
     font-size:36px;
   }
 
-  h1{
-    font-size:45px;
-  }
+  h1{font-size:45px}
 
-  .intro{
-    font-size:15px;
-  }
+  .intro{font-size:15px}
 
   .question{
     font-size:31px;
     margin-bottom:23px;
   }
 
-  .buttons{
-    gap:12px;
-  }
+  .buttons{gap:12px}
 
   button{
     padding:14px 23px;
@@ -544,13 +771,10 @@ button{
     height:54px;
   }
 
-  .city-lights{
-    bottom:22%;
-  }
+  .city-lights{bottom:22%}
 }
 
 @media(max-height:700px){
-
   body{
     overflow-y:auto;
     align-items:center;
@@ -568,21 +792,13 @@ button{
     margin-bottom:5px;
   }
 
-  h1{
-    font-size:39px;
-  }
+  h1{font-size:39px}
 
-  .intro{
-    margin-bottom:16px;
-  }
+  .intro{margin-bottom:16px}
 
-  .question{
-    margin-bottom:19px;
-  }
+  .question{margin-bottom:19px}
 
-  .hint{
-    margin-top:14px;
-  }
+  .hint{margin-top:14px}
 
   .privacy{
     margin-top:12px;
@@ -603,14 +819,27 @@ button{
 
 <!-- CENÁRIO -->
 <div class="landscape" aria-hidden="true">
+  <div class="aurora"></div>
+  <div class="aurora two"></div>
   <div class="stars"></div>
-  <div class="milky-way"></div>
+  <div class="stars-extra"></div>
   <div class="moon"></div>
   <div class="shooting-star"></div>
   <div class="mountain-back"></div>
   <div class="city-lights"></div>
   <div class="mountain-front"></div>
   <div class="forest"></div>
+
+  <div class="particles">
+    <span class="particle"></span>
+    <span class="particle"></span>
+    <span class="particle"></span>
+    <span class="particle"></span>
+    <span class="particle"></span>
+    <span class="particle"></span>
+    <span class="particle"></span>
+    <span class="particle"></span>
+  </div>
 </div>
 
 <!-- CONVITE -->
