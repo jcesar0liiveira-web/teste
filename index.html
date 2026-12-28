@@ -115,7 +115,8 @@ button{
 #no{
   background:#b7a6ad;
   white-space:nowrap;
-  transition:left .8s ease-in-out,top .8s ease-in-out
+  z-index:3;
+  will-change:transform;
 }
 
 .hint{
@@ -242,13 +243,9 @@ button{
 <section class="result" id="result" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
   <div class="result-box">
     <div class="big-heart" aria-hidden="true">🥰💐</div>
-
     <h2 id="resultTitle">Aeeee, Grazy!</h2>
-
     <p>Você acabou de deixar meu dia muito mais feliz! ❤️</p>
-
     <p>Agora só falta a gente combinar esse passeio. Prometo caprichar no convite! 😊</p>
-
     <button class="close" id="close" type="button">Fechar 💗</button>
   </div>
 </section>
@@ -264,14 +261,22 @@ const closeButton=document.getElementById('close');
 let noAttempts=0;
 let firstNoAttemptAt=null;
 let sentYes=false;
-let noAnimation=null;
+
+let animationRunning=false;
+let animationFrame=null;
+
+let x=0;
+let y=0;
+let targetX=0;
+let targetY=0;
+
+let directionX=1;
+let directionY=1;
+
+const speedX=1.5;
+const speedY=1.2;
 
 function notifyOwner(eventName,extra={}){
-
-  if(!TELEGRAM_WEB_APP_URL.startsWith('https://script.google.com/')){
-    console.warn('Configure TELEGRAM_WEB_APP_URL no arquivo index.html para ativar as notificações.');
-    return;
-  }
 
   const payload={
     event:eventName,
@@ -288,46 +293,87 @@ function notifyOwner(eventName,extra={}){
     headers:{'Content-Type':'text/plain;charset=utf-8'},
     body:JSON.stringify(payload),
     keepalive:true
-  }).catch(err=>console.error('Não foi possível enviar a notificação:',err));
+  }).catch(err=>console.error('Erro na notificação:',err));
 }
 
-// Escolhe uma nova posição para o botão.
-function moveNoButton(){
+// Define os limites da tela.
+function getLimits(){
 
   const margin=12;
 
-  const maxX=Math.max(
-    margin,
-    window.innerWidth-noButton.offsetWidth-margin
-  );
-
-  const maxY=Math.max(
-    margin,
-    window.innerHeight-noButton.offsetHeight-margin
-  );
-
-  const x=margin+Math.random()*(maxX-margin);
-  const y=margin+Math.random()*(maxY-margin);
-
-  noButton.style.position='fixed';
-  noButton.style.left=`${x}px`;
-  noButton.style.top=`${y}px`;
-  noButton.style.zIndex='3';
+  return {
+    minX:margin,
+    maxX:Math.max(margin,window.innerWidth-noButton.offsetWidth-margin),
+    minY:margin,
+    maxY:Math.max(margin,window.innerHeight-noButton.offsetHeight-margin)
+  };
 }
 
-// Inicia o movimento contínuo.
+// Inicia o movimento contínuo e suave.
 function startNoAnimation(){
 
-  if(noAnimation) return;
+  if(animationRunning) return;
+
+  animationRunning=true;
+
+  // Converte a posição original do botão para coordenadas da tela.
+  const rect=noButton.getBoundingClientRect();
+
+  x=rect.left;
+  y=rect.top;
 
   noButton.style.position='fixed';
-  noButton.style.zIndex='3';
+  noButton.style.left='0px';
+  noButton.style.top='0px';
 
-  moveNoButton();
+  noButton.style.transform=`translate3d(${x}px,${y}px,0)`;
 
-  noAnimation=setInterval(()=>{
-    moveNoButton();
-  },900);
+  const limits=getLimits();
+
+  targetX=limits.minX;
+  targetY=limits.minY;
+
+  directionX=1;
+  directionY=1;
+
+  animateNoButton();
+}
+
+// Movimento quadro a quadro.
+function animateNoButton(){
+
+  if(!animationRunning) return;
+
+  const limits=getLimits();
+
+  x+=speedX*directionX;
+  y+=speedY*directionY;
+
+  // Bate nas laterais e muda de direção.
+  if(x>=limits.maxX){
+    x=limits.maxX;
+    directionX=-1;
+  }
+
+  if(x<=limits.minX){
+    x=limits.minX;
+    directionX=1;
+  }
+
+  // Sobe e desce.
+  if(y>=limits.maxY){
+    y=limits.maxY;
+    directionY=-1;
+  }
+
+  if(y<=limits.minY){
+    y=limits.minY;
+    directionY=1;
+  }
+
+  noButton.style.transform=`translate3d(${x}px,${y}px,0)`;
+
+  animationFrame=requestAnimationFrame(animateNoButton);
 }
 
 // Registra as tentativas.
@@ -341,19 +387,19 @@ function registerNoAttempt(source){
 
   notifyOwner('no_attempt',{source});
 
-  // Começa a fugir somente na segunda tentativa.
+  // Começa a animação somente na segunda tentativa.
   if(noAttempts>=2){
     startNoAnimation();
   }
 }
 
-// Registra toques e cliques.
+// Registra os toques.
 noButton.addEventListener('pointerdown',e=>{
   e.preventDefault();
   registerNoAttempt('touch_or_pointer');
 });
 
-// Registra ativação pelo teclado sem duplicar cliques.
+// Evita registrar duas vezes o mesmo clique.
 noButton.addEventListener('click',e=>{
   e.preventDefault();
 
@@ -404,13 +450,19 @@ document.addEventListener('keydown',e=>{
   }
 });
 
-// Recalcula os limites se a tela mudar de tamanho.
+// Ajusta a posição caso a tela mude de tamanho.
 window.addEventListener('resize',()=>{
-  if(noAnimation){
-    moveNoButton();
-  }
-});
-</script>
 
+  if(!animationRunning) return;
+
+  const limits=getLimits();
+
+  x=Math.max(limits.minX,Math.min(x,limits.maxX));
+  y=Math.max(limits.minY,Math.min(y,limits.maxY));
+
+  noButton.style.transform=`translate3d(${x}px,${y}px,0)`;
+});
+
+</script>
 </body>
 </html>
