@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff0f5">
+<title>Um convite para Grazy 💗</title>
+<style>
+:root{--pink:#ff6f9f;--ink:#63384c}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;overflow:hidden;padding:22px;color:var(--ink);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;background:radial-gradient(circle at 12% 18%,#ffd6e5 0 5px,transparent 6px),radial-gradient(circle at 88% 24%,#ffd6e5 0 7px,transparent 8px),linear-gradient(135deg,#fff0f5,#ffe3ed 52%,#fff7fa)}
+.card{width:min(100%,470px);position:relative;z-index:1;padding:34px 25px 29px;text-align:center;border:1px solid #ffffff;border-radius:30px;background:#fffffff0;box-shadow:0 18px 55px #b14b7429;backdrop-filter:blur(8px)}
+.heart{display:inline-grid;place-items:center;width:76px;height:76px;margin-bottom:12px;border-radius:50%;background:#ffe1ec;font-size:39px;animation:pulse 1.5s infinite}
+h1{margin:4px 0 10px;color:#d94d82;font-size:clamp(28px,7vw,36px)}
+.intro{margin:0 auto 25px;max-width:340px;font-size:16px;line-height:1.55}
+.question{margin:0 0 26px;color:#8e3e60;font-size:clamp(21px,5.5vw,27px);line-height:1.35;font-weight:800}
+.buttons{min-height:62px;display:flex;justify-content:center;align-items:center;gap:18px;position:relative}
+button{border:0;border-radius:999px;padding:14px 27px;color:white;font:inherit;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 7px 16px #aa436d2e;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#yes{background:linear-gradient(135deg,#ff7aa7,#ed4f88);transition:transform .18s}
+#yes:hover{transform:translateY(-2px) scale(1.04)}
+#no{background:#b7a6ad;white-space:nowrap}
+.hint{margin:20px 0 0;color:#a77b8e;font-size:12px}
+.privacy{margin:15px 0 0;color:#997b88;font-size:11px;line-height:1.45}
+.result{display:none;position:fixed;inset:0;z-index:5;place-items:center;padding:22px;background:#ffebf3f2;text-align:center}
+.result.show{display:grid}
+.result-box{width:min(100%,440px);padding:35px 25px;border-radius:28px;background:white;box-shadow:0 18px 55px #b14b7433;animation:pop .45s}
+.result-box h2{color:#d94d82;font-size:31px;margin:0 0 12px}
+.result-box p{line-height:1.6}
+.big-heart{font-size:60px;animation:pulse 1s infinite}
+.close{margin-top:12px;background:#ed6595;font-size:14px}
+.float-heart{position:fixed;z-index:4;pointer-events:none;animation:rise 2.5s forwards;font-size:22px}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+@keyframes pop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+@keyframes rise{from{opacity:1;transform:translateY(0) rotate(0)}to{opacity:0;transform:translateY(-170px) rotate(25deg)}}
+@media(max-width:380px){.card{padding:28px 17px 24px}.buttons{gap:12px}button{padding:13px 22px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="heart" aria-hidden="true">💗</div>
+  <h1>Oi, Grazy!</h1>
+  <p class="intro">Eu estava pensando em uma pessoa especial… e resolvi fazer esse convite de um jeito diferente. 😊</p>
+  <p class="question">Você aceita sair comigo🙃??</p>
+  <div class="buttons" id="buttonArea">
+    <button id="yes" type="button">SIM ❤️</button>
+    <button id="no" type="button" aria-label="Não — botão que foge">NÃO 🙈</button>
+  </div>
+  <p class="hint">Escolha com carinho… 💕</p>
+  <p class="privacy">As interações com os botões deste convite são registradas para o organizador. Sua resposta sincera será respeitada. ❤️</p>
+</main>
+<section class="result" id="result" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+  <div class="result-box">
+    <div class="big-heart" aria-hidden="true">🥰💐</div>
+    <h2 id="resultTitle">Aeeee, Grazy!</h2>
+    <p>Você acabou de deixar meu dia muito mais feliz! ❤️</p>
+    <p>Agora só falta a gente combinar esse passeio. Prometo caprichar no convite! 😊</p>
+    <button class="close" id="close" type="button">Fechar 💗</button>
+  </div>
+</section>
+<script>
+/*
+  PASSO OBRIGATÓRIO:
+  Depois de publicar o Apps Script, cole a URL do Web App abaixo.
+  Exemplo: https://script.google.com/macros/s/SEU_ID/exec
+*/
+const TELEGRAM_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyuwcKgLG_R-pVP2gi966XLZ-fUJU18-q_A7-nL1kf8WnZ2eVGrtFHz7LuKitzMttQyqQ/exec";
+
+const yesButton=document.getElementById('yes');
+const noButton=document.getElementById('no');
+const result=document.getElementById('result');
+const closeButton=document.getElementById('close');
+let noAttempts=0;
+let firstNoAttemptAt=null;
+let sentYes=false;
+
+function notifyOwner(eventName, extra={}) {
+  if (!TELEGRAM_WEB_APP_URL.startsWith('https://script.google.com/')) {
+    console.warn('Configure TELEGRAM_WEB_APP_URL no arquivo index.html para ativar as notificações.');
+    return;
+  }
+  const payload={
+    event:eventName,
+    name:'Grazy',
+    attempts:noAttempts,
+    firstAttemptAt:firstNoAttemptAt,
+    timestamp:new Date().toISOString(),
+    ...extra
+  };
+  // text/plain evita preflight CORS; o Apps Script recebe o POST e envia ao Telegram.
+  fetch(TELEGRAM_WEB_APP_URL,{
+    method:'POST',
+    mode:'no-cors',
+    headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify(payload),
+    keepalive:true
+  }).catch(err=>console.error('Não foi possível enviar a notificação:',err));
+}
+
+function moveNoButton() {
+  const margin=12;
+  const maxX=Math.max(margin,window.innerWidth-noButton.offsetWidth-margin);
+  const maxY=Math.max(margin,window.innerHeight-noButton.offsetHeight-margin);
+  const x=margin+Math.random()*(maxX-margin);
+  const y=margin+Math.random()*(maxY-margin);
+  noButton.style.position='fixed';
+  noButton.style.left=`${x}px`;
+  noButton.style.top=`${y}px`;
+  noButton.style.zIndex='3';
+}
+function registerNoAttempt(source) {
+  noAttempts++;
+  if(!firstNoAttemptAt) firstNoAttemptAt=new Date().toISOString();
+  // Notifica a primeira tentativa e atualiza a contagem nas seguintes.
+  notifyOwner('no_attempt',{source});
+  moveNoButton();
+}
+// No computador, registra quando o cursor chega ao botão (tentativa de aproximação/clique).
+noButton.addEventListener('pointerenter',e=>{
+  if(e.pointerType==='mouse') registerNoAttempt('mouse_hover');
+});
+// No celular/tablet, registra o toque e foge antes de ativar um clique normal.
+noButton.addEventListener('pointerdown',e=>{
+  e.preventDefault();
+  registerNoAttempt('touch_or_pointer');
+});
+noButton.addEventListener('click',e=>{
+  e.preventDefault();
+  // Salvaguarda para navegadores que disparem click sem pointerdown.
+  if(noAttempts===0) registerNoAttempt('click_fallback');
+});
+function celebrate(){
+  result.classList.add('show');
+  if(!sentYes){
+    sentYes=true;
+    notifyOwner('yes',{finalAnswer:'SIM'});
+  }
+  for(let i=0;i<24;i++){
+    const heart=document.createElement('span');
+    heart.className='float-heart';
+    heart.textContent=['💗','💕','💖','✨','🌸'][Math.floor(Math.random()*5)];
+    heart.style.left=`${Math.random()*100}vw`;
+    heart.style.top=`${55+Math.random()*40}vh`;
+    heart.style.animationDelay=`${Math.random()*.7}s`;
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),3300);
+  }
+}
+yesButton.addEventListener('click',celebrate);
+closeButton.addEventListener('click',()=>result.classList.remove('show'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')result.classList.remove('show')});
+</script>
+</body>
+</html>
