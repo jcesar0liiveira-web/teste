@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#fff0f5">
+<meta name="theme-color" content="#080e20">
 
 <title>Uma página especial</title>
 <meta name="description" content="Preparei uma pequena surpresa.">
@@ -15,8 +15,14 @@
 <meta property="og:url" content="https://jcesar0liiveira-web.github.io/teste/">
 
 <style>
-:root{--pink:#ff6f9f;--ink:#63384c}
-*{box-sizing:border-box}
+:root{
+  --pink:#ff6f9f;
+  --ink:#63384c;
+}
+
+*{
+  box-sizing:border-box;
+}
 
 body{
   margin:0;
@@ -28,11 +34,134 @@ body{
   padding:22px;
   color:var(--ink);
   font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;
-  background:
-    radial-gradient(circle at 12% 18%,#ffd6e5 0 5px,transparent 6px),
-    radial-gradient(circle at 88% 24%,#ffd6e5 0 7px,transparent 8px),
-    linear-gradient(135deg,#fff0f5,#ffe3ed 52%,#fff7fa)
+  background:#080e20;
+  position:relative;
 }
+
+/* PAISAGEM NOTURNA */
+
+.landscape{
+  position:fixed;
+  inset:0;
+  z-index:0;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 75% 35%,#29375e 0%,transparent 35%),
+    radial-gradient(ellipse at 20% 45%,#253052 0%,transparent 40%),
+    linear-gradient(180deg,#050817 0%,#101a36 48%,#26304b 75%,#080e1b 100%);
+}
+
+/* Estrelas e Via Láctea */
+
+.stars{
+  position:absolute;
+  inset:0;
+  background-image:
+    radial-gradient(2px 2px at 10% 15%,#fff 99%,transparent),
+    radial-gradient(1px 1px at 20% 35%,#fff 99%,transparent),
+    radial-gradient(2px 2px at 30% 10%,#d9e6ff 99%,transparent),
+    radial-gradient(1px 1px at 42% 24%,#fff 99%,transparent),
+    radial-gradient(2px 2px at 55% 12%,#fff 99%,transparent),
+    radial-gradient(1px 1px at 65% 30%,#fff 99%,transparent),
+    radial-gradient(2px 2px at 78% 18%,#dce7ff 99%,transparent),
+    radial-gradient(1px 1px at 90% 35%,#fff 99%,transparent),
+    radial-gradient(2px 2px at 15% 55%,#fff 99%,transparent),
+    radial-gradient(1px 1px at 35% 48%,#fff 99%,transparent),
+    radial-gradient(2px 2px at 50% 42%,#fff 99%,transparent),
+    radial-gradient(1px 1px at 72% 52%,#fff 99%,transparent),
+    radial-gradient(2px 2px at 88% 60%,#fff 99%,transparent);
+  background-size:100% 100%;
+}
+
+.stars::after{
+  content:"";
+  position:absolute;
+  inset:-20%;
+  background:
+    radial-gradient(ellipse at 48% 30%,
+      #ffffff28 0%,
+      #9da9e52a 10%,
+      #8b96d01a 20%,
+      transparent 42%);
+  transform:rotate(-28deg);
+  filter:blur(12px);
+}
+
+/* Lua */
+
+.moon{
+  position:absolute;
+  width:75px;
+  height:75px;
+  right:12%;
+  top:12%;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#fffde8,#e6d9bd 65%,#b9a98c);
+  box-shadow:0 0 35px #fff4c855,0 0 90px #d6d9ff25;
+}
+
+/* Montanhas */
+
+.mountain-back{
+  position:absolute;
+  bottom:13%;
+  width:100%;
+  height:42%;
+  background:linear-gradient(145deg,#283653,#111b31);
+  clip-path:polygon(
+    0 65%,12% 25%,22% 60%,38% 8%,51% 58%,
+    66% 20%,78% 55%,91% 15%,100% 55%,
+    100% 100%,0 100%
+  );
+}
+
+.mountain-front{
+  position:absolute;
+  bottom:0;
+  width:100%;
+  height:37%;
+  background:linear-gradient(180deg,#18243a,#080e1b);
+  clip-path:polygon(
+    0 25%,13% 48%,27% 18%,42% 50%,
+    57% 20%,72% 47%,87% 15%,100% 38%,
+    100% 100%,0 100%
+  );
+}
+
+/* Luzes distantes da cidade */
+
+.city-lights{
+  position:absolute;
+  bottom:24%;
+  right:0;
+  width:45%;
+  height:100px;
+  background:
+    radial-gradient(circle at 10% 60%,#ffcf83 1px,transparent 3px),
+    radial-gradient(circle at 25% 40%,#ffd58a 1px,transparent 3px),
+    radial-gradient(circle at 38% 70%,#ffcf83 1px,transparent 3px),
+    radial-gradient(circle at 52% 35%,#ffe1a0 1px,transparent 3px),
+    radial-gradient(circle at 70% 60%,#ffcf83 1px,transparent 3px),
+    radial-gradient(circle at 88% 30%,#ffe1a0 1px,transparent 3px);
+  background-size:100% 100%;
+  filter:drop-shadow(0 0 5px #ffb85b);
+}
+
+/* Silhueta de árvores */
+
+.trees{
+  position:absolute;
+  bottom:0;
+  left:0;
+  width:100%;
+  height:26%;
+  background:
+    linear-gradient(135deg,transparent 48%,#080d18 49% 52%,transparent 53%) 0 0/45px 75px repeat-x,
+    linear-gradient(180deg,transparent 0%,#080d18 35%);
+  opacity:.9;
+}
+
+/* CARTÃO */
 
 .card{
   width:min(100%,470px);
@@ -40,11 +169,14 @@ body{
   z-index:1;
   padding:34px 25px 29px;
   text-align:center;
-  border:1px solid #ffffff;
+  border:1px solid #ffffff70;
   border-radius:30px;
-  background:#fffffff0;
-  box-shadow:0 18px 55px #b14b7429;
-  backdrop-filter:blur(8px)
+  background:rgba(255,255,255,.88);
+  box-shadow:
+    0 18px 55px #00000045,
+    0 0 35px #e6c5ff20;
+  backdrop-filter:blur(15px);
+  -webkit-backdrop-filter:blur(15px);
 }
 
 .heart{
@@ -56,20 +188,20 @@ body{
   border-radius:50%;
   background:#ffe1ec;
   font-size:39px;
-  animation:pulse 1.5s infinite
+  animation:pulse 1.5s infinite;
 }
 
 h1{
   margin:4px 0 10px;
-  color:#d94d82;
-  font-size:clamp(28px,7vw,36px)
+  color:#c74778;
+  font-size:clamp(28px,7vw,36px);
 }
 
 .intro{
   margin:0 auto 25px;
   max-width:340px;
   font-size:16px;
-  line-height:1.55
+  line-height:1.55;
 }
 
 .question{
@@ -77,7 +209,7 @@ h1{
   color:#8e3e60;
   font-size:clamp(21px,5.5vw,27px);
   line-height:1.35;
-  font-weight:800
+  font-weight:800;
 }
 
 .buttons{
@@ -86,7 +218,7 @@ h1{
   justify-content:center;
   align-items:center;
   gap:18px;
-  position:relative
+  position:relative;
 }
 
 button{
@@ -100,20 +232,20 @@ button{
   cursor:pointer;
   box-shadow:0 7px 16px #aa436d2e;
   -webkit-tap-highlight-color:transparent;
-  touch-action:manipulation
+  touch-action:manipulation;
 }
 
 #yes{
   background:linear-gradient(135deg,#ff7aa7,#ed4f88);
-  transition:transform .18s
+  transition:transform .18s;
 }
 
 #yes:hover{
-  transform:translateY(-2px) scale(1.04)
+  transform:translateY(-2px) scale(1.04);
 }
 
 #no{
-  background:#b7a6ad;
+  background:#8f8794;
   white-space:nowrap;
   z-index:3;
   will-change:transform;
@@ -122,15 +254,17 @@ button{
 .hint{
   margin:20px 0 0;
   color:#a77b8e;
-  font-size:12px
+  font-size:12px;
 }
 
 .privacy{
   margin:15px 0 0;
   color:#997b88;
   font-size:11px;
-  line-height:1.45
+  line-height:1.45;
 }
+
+/* RESULTADO */
 
 .result{
   display:none;
@@ -139,50 +273,53 @@ button{
   z-index:5;
   place-items:center;
   padding:22px;
-  background:#ffebf3f2;
-  text-align:center
+  background:#080e20c9;
+  backdrop-filter:blur(8px);
+  text-align:center;
 }
 
 .result.show{
-  display:grid
+  display:grid;
 }
 
 .result-box{
   width:min(100%,440px);
   padding:35px 25px;
   border-radius:28px;
-  background:white;
-  box-shadow:0 18px 55px #b14b7433;
-  animation:pop .45s
+  background:rgba(255,255,255,.94);
+  box-shadow:0 18px 55px #00000050;
+  animation:pop .45s;
 }
 
 .result-box h2{
   color:#d94d82;
   font-size:31px;
-  margin:0 0 12px
+  margin:0 0 12px;
 }
 
 .result-box p{
-  line-height:1.6
+  line-height:1.6;
 }
 
 .big-heart{
   font-size:60px;
-  animation:pulse 1s infinite
+  animation:pulse 1s infinite;
 }
 
 .close{
   margin-top:12px;
   background:#ed6595;
-  font-size:14px
+  font-size:14px;
 }
+
+/* CORAÇÕES */
 
 .float-heart{
   position:fixed;
   z-index:4;
   pointer-events:none;
   animation:rise 2.5s forwards;
-  font-size:22px
+  font-size:22px;
 }
 
 @keyframes pulse{
@@ -204,18 +341,29 @@ button{
   .card{padding:28px 17px 24px}
   .buttons{gap:12px}
   button{padding:13px 22px}
+  .moon{width:55px;height:55px}
 }
 
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{
     animation-duration:.01ms!important;
-    transition-duration:.01ms!important
+    transition-duration:.01ms!important;
   }
 }
 </style>
 </head>
 
 <body>
+
+<!-- PAISAGEM -->
+<div class="landscape" aria-hidden="true">
+  <div class="stars"></div>
+  <div class="moon"></div>
+  <div class="mountain-back"></div>
+  <div class="city-lights"></div>
+  <div class="mountain-front"></div>
+  <div class="trees"></div>
+</div>
 
 <main class="card">
   <div class="heart" aria-hidden="true">💗</div>
@@ -377,7 +525,6 @@ function registerNoAttempt(source){
 
   notifyOwner('no_attempt',{source});
 
-  // AGORA COMEÇA A FUGIR JÁ NA PRIMEIRA TENTATIVA.
   if(noAttempts>=1){
     startNoAnimation();
   }
@@ -452,7 +599,7 @@ window.addEventListener('resize',()=>{
 
   noButton.style.transform=`translate3d(${x}px,${y}px,0)`;
 });
-
 </script>
+
 </body>
 </html>
